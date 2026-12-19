@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东方有线投标机会监控报告 - 2026-12-19</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, "Microsoft YaHei", "Segoe UI", sans-serif;
+            background: #f0f2f5; color: #333; line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%);
+            color: white; padding: 30px 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .header h1 { font-size: 24px; margin-bottom: 8px; }
+        .header .subtitle { font-size: 14px; opacity: 0.85; }
+        .header .meta-bar { display: flex; gap: 30px; margin-top: 15px; font-size: 13px; opacity: 0.9; flex-wrap: wrap; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .stats-bar { display: flex; gap: 20px; margin-bottom: 25px; flex-wrap: wrap; }
+        .stat-card {
+            flex: 1; min-width: 140px; background: white; border-radius: 8px; padding: 20px;
+            text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        }
+        .stat-card .num { font-size: 32px; font-weight: bold; color: #1a237e; }
+        .stat-card .label { font-size: 13px; color: #666; margin-top: 5px; }
+        .stat-card.high .num { color: #e74c3c; }
+        .stat-card.mid .num { color: #e67e22; }
+        .stat-card.source .num { color: #1565c0; }
+        .section-title {
+            font-size: 18px; font-weight: bold; color: #1a237e;
+            margin: 25px 0 15px; padding-left: 12px; border-left: 4px solid #1a237e;
+        }
+        .bid-card {
+            background: white; border-radius: 8px; padding: 20px;
+            margin-bottom: 15px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            transition: box-shadow 0.2s;
+        }
+        .bid-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.12); }
+        .bid-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+        .bid-num {
+            background: #e8eaf6; color: #1a237e; font-weight: bold;
+            padding: 2px 10px; border-radius: 4px; font-size: 13px;
+        }
+        .bid-source {
+            color: white; padding: 2px 10px; border-radius: 4px; font-size: 11px;
+        }
+        .bid-type {
+            background: #e3f2fd; color: #1565c0;
+            padding: 2px 10px; border-radius: 4px; font-size: 12px;
+        }
+        .match-badge {
+            color: white; padding: 2px 12px; border-radius: 12px;
+            font-size: 12px; font-weight: bold; margin-left: auto;
+        }
+        .bid-title { font-size: 16px; margin: 8px 0 12px; line-height: 1.4; }
+        .bid-title a { color: #1a237e; text-decoration: none; }
+        .bid-title a:hover { text-decoration: underline; }
+        .bid-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+        .meta-row { display: flex; font-size: 13px; }
+        .meta-label { color: #888; min-width: 65px; margin-right: 8px; }
+        .meta-value { color: #333; }
+        .meta-value.budget { color: #e74c3c; font-weight: bold; }
+        .bid-detail {
+            margin-top: 10px; padding: 10px; background: #f5f5f5;
+            border-radius: 4px; font-size: 13px; color: #555;
+            max-height: 100px; overflow: hidden; position: relative;
+        }
+        .bid-detail::after {
+            content: '...'; position: absolute; bottom: 0; right: 0;
+            background: #f5f5f5; padding: 0 5px;
+        }
+        .bid-keywords { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+        .kw-label { font-size: 12px; color: #888; }
+        .kw-tag {
+            background: #e8f5e9; color: #2e7d32;
+            padding: 1px 8px; border-radius: 10px; font-size: 11px;
+        }
+        .kw-none { font-size: 12px; color: #ccc; }
+        .bid-actions { margin-top: 12px; }
+        .btn-view {
+            display: inline-block; padding: 5px 20px;
+            background: #1a237e; color: white; text-decoration: none;
+            border-radius: 4px; font-size: 13px;
+        }
+        .btn-view:hover { background: #283593; }
+        .no-result { text-align: center; padding: 60px; color: #999; font-size: 16px; }
+        /* [v2.0] 临港新片区醒目样式 */
+        .lingang-banner {
+            background: linear-gradient(135deg, #b71c1c 0%, #c62828 50%, #d84315 100%);
+            color: white; padding: 15px 20px; border-radius: 8px;
+            margin-bottom: 15px; display: flex; align-items: center; gap: 12px;
+            box-shadow: 0 2px 10px rgba(183,28,28,0.3); font-size: 16px;
+        }
+        .lingang-banner .lingang-icon { font-size: 22px; }
+        .lingang-banner .lingang-title-text { font-weight: bold; font-size: 18px; }
+        .lingang-banner .lingang-count {
+            margin-left: auto; background: rgba(255,255,255,0.25);
+            padding: 2px 12px; border-radius: 12px; font-size: 13px;
+        }
+        .bid-card.lingang {
+            border-left: 5px solid #c62828;
+            background: linear-gradient(to right, #fff8e1 0%, #ffffff 40%);
+            box-shadow: 0 2px 8px rgba(198,40,40,0.12);
+        }
+        .bid-card.lingang:hover {
+            box-shadow: 0 4px 16px rgba(198,40,40,0.2);
+            border-left-color: #b71c1c;
+        }
+        .lingang-badge {
+            background: #c62828; color: white; padding: 2px 12px;
+            border-radius: 12px; font-size: 11px; font-weight: bold;
+            white-space: nowrap;
+        }
+        .lingang-reason {
+            margin-top: 8px; padding: 6px 10px; background: #fff3e0;
+            border-radius: 4px; font-size: 12px; color: #e65100;
+            border: 1px dashed #ffb74d;
+        }
+        .lingang-label { font-weight: bold; }
+        .lingang-keywords { color: #bf360c; }
+        .stat-card.lingang .num { color: #c62828; }
+        .footer { text-align: center; padding: 20px; color: #999; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>东方有线网络有限公司 - 投标机会监控报告 v2.0</h1>
+        <div class="subtitle">中国广电网络股份有限公司上海分公司 | 广电+通信融合运营商 | 第四大基础电信运营商</div>
+        <div class="meta-bar">
+            <span>报告日期: 2026-12-19 05:34:24</span>
+            <span>抓取范围: 最近 2 天</span>
+            <span>数据来源: 中国政府采购网 + 上海政府采购网</span>
+            <span>★ 临港新片区项目: 8 个</span>
+        </div>
+    </div>
+    <div class="container">
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="num">32</div>
+                <div class="label">匹配项目总数</div>
+            </div>
+            <div class="stat-card high">
+                <div class="num">0</div>
+                <div class="label">极高匹配度</div>
+            </div>
+            <div class="stat-card mid">
+                <div class="num">4</div>
+                <div class="label">高匹配度</div>
+            </div>
+            <div class="stat-card">
+                <div class="num">28</div>
+                <div class="label">中等匹配度</div>
+            </div>
+            <div class="stat-card source">
+                <div class="num">32</div>
+                <div class="label">上海政府采购网</div>
+            </div>
+            <div class="stat-card source">
+                <div class="num">0</div>
+                <div class="label">中国政府采购网</div>
+            </div>
+            <div class="stat-card lingang">
+                <div class="num">8</div>
+                <div class="label">★ 临港新片区项目</div>
+            </div>
+        </div>
+        
+        <div class="lingang-banner">
+            <span class="lingang-icon">★</span>
+            <span class="lingang-title-text">临港新片区重点项目</span>
+            <span class="lingang-count">8 个项目</span>
+        </div>
+        <div class="bid-card lingang">
+            <div class="bid-header">
+                <span class="bid-num">#1</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">公开招标公告</span>
+                <span class="lingang-badge">★ 临港新片区</span>
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=Sjii852EePVUcLRipP5zhg==" target="_blank">社区级微型消防站购买服务项目(申港社区和顶科社区) (2027年) 的公开招标公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市浦东新区南汇新城镇人民政府</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">1026.00万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 09:10</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">浦东新区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 公开招标</div>
+            <div class="lingang-reason"><span class="lingang-label">临港命中:</span> <span class="lingang-keywords">申港, 南汇, 南汇新城</span></div>
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">消防</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=Sjii852EePVUcLRipP5zhg==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card lingang">
+            <div class="bid-header">
+                <span class="bid-num">#2</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">公开招标公告</span>
+                <span class="lingang-badge">★ 临港新片区</span>
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=HlLkm8TMhJhjJABm98zt9A==" target="_blank">华东师范大学第二附属中学浦东临港实验学校物业管理服务项目的公开招标公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">华东师范大学第二附属中学浦东临港实验学校</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">280.00万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 08:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">浦东新区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 公开招标</div>
+            <div class="lingang-reason"><span class="lingang-label">临港命中:</span> <span class="lingang-keywords">临港</span></div>
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(0):</span>
+                <span class="kw-none">无</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=HlLkm8TMhJhjJABm98zt9A==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card lingang">
+            <div class="bid-header">
+                <span class="bid-num">#3</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">公开招标公告</span>
+                <span class="lingang-badge">★ 临港新片区</span>
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=RHdeQ4GMH0rZfaE/K/9i4g==" target="_blank">上海市徐汇区政府采购中心——徐家汇书院物业管理政府采购项目的公开招标公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市徐汇区图书馆（上海市徐汇区土山湾博物馆）</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">718.38万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 01:30</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">徐汇区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 公开招标</div>
+            <div class="lingang-reason"><span class="lingang-label">临港命中:</span> <span class="lingang-keywords">书院</span></div>
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(0):</span>
+                <span class="kw-none">无</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=RHdeQ4GMH0rZfaE/K/9i4g==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card lingang">
+            <div class="bid-header">
+                <span class="bid-num">#4</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                <span class="lingang-badge">★ 临港新片区</span>
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=4w5LLBkcZzwBu4T1rhaQCw==" target="_blank">四团镇G228沿线营商环境节点提升工程的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市奉贤区四团镇经济发展服务中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">147.07万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 03:01</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">奉贤区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            <div class="lingang-reason"><span class="lingang-label">临港命中:</span> <span class="lingang-keywords">四团</span></div>
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(0):</span>
+                <span class="kw-none">无</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=4w5LLBkcZzwBu4T1rhaQCw==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card lingang">
+            <div class="bid-header">
+                <span class="bid-num">#5</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                <span class="lingang-badge">★ 临港新片区</span>
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=VcLxyt48Jq4Paq42Uh5KDQ==" target="_blank">2027年万祥镇项目辅助管理服务的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市浦东新区万祥镇人民政府</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">277.00万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 09:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">浦东新区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            <div class="lingang-reason"><span class="lingang-label">临港命中:</span> <span class="lingang-keywords">万祥</span></div>
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(0):</span>
+                <span class="kw-none">无</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=VcLxyt48Jq4Paq42Uh5KDQ==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card lingang">
+            <div class="bid-header">
+                <span class="bid-num">#6</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                <span class="lingang-badge">★ 临港新片区</span>
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=JJxveYhVNBFPRguIxeM4iA==" target="_blank">万祥镇2027年农业项目管理工作的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市浦东新区万祥镇人民政府</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">298.00万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 07:10</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">浦东新区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            <div class="lingang-reason"><span class="lingang-label">临港命中:</span> <span class="lingang-keywords">万祥</span></div>
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(0):</span>
+                <span class="kw-none">无</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=JJxveYhVNBFPRguIxeM4iA==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card lingang">
+            <div class="bid-header">
+                <span class="bid-num">#7</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">采购意向公开</span>
+                <span class="lingang-badge">★ 临港新片区</span>
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=SgiLUnP/upGxpoWaRFOY9Q==" target="_blank">上海市浦东新区南汇新城镇人民政府2027年01月政府采购意向</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市浦东新区南汇新城镇人民政府</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">详见公告</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 10:04</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">浦东新区</span>
+                </div>
+            </div>
+            
+            <div class="lingang-reason"><span class="lingang-label">临港命中:</span> <span class="lingang-keywords">南汇, 南汇新城</span></div>
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(0):</span>
+                <span class="kw-none">无</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=SgiLUnP/upGxpoWaRFOY9Q==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card lingang">
+            <div class="bid-header">
+                <span class="bid-num">#8</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">采购意向公开</span>
+                <span class="lingang-badge">★ 临港新片区</span>
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=ahVwb0CFIP/W+XdS6JDZOQ==" target="_blank">上海市奉贤区金汇镇农业农村服务中心2027年02月政府采购意向</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市奉贤区金汇镇农业农村服务中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">详见公告</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 07:29</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">奉贤区</span>
+                </div>
+            </div>
+            
+            <div class="lingang-reason"><span class="lingang-label">临港命中:</span> <span class="lingang-keywords">金汇</span></div>
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(0):</span>
+                <span class="kw-none">无</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=ahVwb0CFIP/W+XdS6JDZOQ==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div><div class="section-title">其他匹配项目</div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#9</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#e67e22">高</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=VmYZkUOg3wOuuJtOpiyVKQ==" target="_blank">市发展改革委2027年数字化项目运维和综合保障的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市大数据中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">168.63万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 12:17</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">上海市本级</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(3):</span>
+                <span class="kw-tag">数据中心</span> <span class="kw-tag">数字化</span> <span class="kw-tag">大数据</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=VmYZkUOg3wOuuJtOpiyVKQ==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#10</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#e67e22">高</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=CUrIcL4fCF8KTsfg77MDHQ==" target="_blank">市级应急广播管理平台发布终端运维的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市文化和旅游局</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">207.50万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 01:39</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">上海市本级</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(3):</span>
+                <span class="kw-tag">广播</span> <span class="kw-tag">应急</span> <span class="kw-tag">应急广播</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=CUrIcL4fCF8KTsfg77MDHQ==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#11</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#e67e22">高</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=Z97jsSeZqSl1MnKruGZjWQ==" target="_blank">上海市农业农村委员会2027年信息化运维及服务的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市大数据中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">344.49万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 16:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">上海市本级</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(3):</span>
+                <span class="kw-tag">数据中心</span> <span class="kw-tag">信息化</span> <span class="kw-tag">大数据</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=Z97jsSeZqSl1MnKruGZjWQ==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#12</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#e67e22">高</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=1t1D2m1/wRvr/2ZMGNW5qw==" target="_blank">市体育局2027年数字化项目运维和综合保障的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市大数据中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">288.64万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 16:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">上海市本级</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(3):</span>
+                <span class="kw-tag">数据中心</span> <span class="kw-tag">数字化</span> <span class="kw-tag">大数据</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=1t1D2m1/wRvr/2ZMGNW5qw==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#13</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=Nwl/1iEZkl85CxcAInR3vA==" target="_blank">水源地水污染事件预报预警和应急处置的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市供水调度监测中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">282.48万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 09:05</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">上海市本级</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(2):</span>
+                <span class="kw-tag">调度</span> <span class="kw-tag">应急</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=Nwl/1iEZkl85CxcAInR3vA==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#14</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=AgrDEzP33f7jCS20u26FCg==" target="_blank">一分中心运维保障监理服务的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市大数据中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">159.32万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 01:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">上海市本级</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(2):</span>
+                <span class="kw-tag">数据中心</span> <span class="kw-tag">大数据</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=AgrDEzP33f7jCS20u26FCg==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#15</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=TCDEbNiUISgyyXb5PWoNrg==" target="_blank">防汛监控及显示屏运维项目（2027年度）的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市普陀区市政水务管理中心（上海市普陀区河道管理所、上海市普陀区防汛指挥中心）</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">115.61万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 16:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">普陀区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(2):</span>
+                <span class="kw-tag">指挥</span> <span class="kw-tag">监控</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=TCDEbNiUISgyyXb5PWoNrg==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#16</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=Xg3cxatgADCOBGlaEWmmfA==" target="_blank">2026年高层住宅增设消防设施工程（延吉中路25弄1号、2号、3号、平凉路1708号、平凉路550弄3号）的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市杨浦区应急管理局</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">313.93万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 10:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">杨浦区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(2):</span>
+                <span class="kw-tag">应急</span> <span class="kw-tag">消防</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=Xg3cxatgADCOBGlaEWmmfA==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#17</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=Lcf/Wof5rew5BqYGkMbHxA==" target="_blank">2027年崇明区政务灾备云服务项目的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市崇明区大数据中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">297.00万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 08:30</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">崇明区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(2):</span>
+                <span class="kw-tag">数据中心</span> <span class="kw-tag">大数据</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=Lcf/Wof5rew5BqYGkMbHxA==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#18</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=pTSO+4CLuyX+4jhFhmmErw==" target="_blank">一级微型消防站建设维护（2027）的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市嘉定区真新街道城市运行管理中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">115.76万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 07:47</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">嘉定区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(2):</span>
+                <span class="kw-tag">城市运行</span> <span class="kw-tag">消防</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=pTSO+4CLuyX+4jhFhmmErw==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#19</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">采购意向公开</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=PGWXu+tjj83q4F7lpO+jWw==" target="_blank">上海市大数据中心2027年01月政府采购意向</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市大数据中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">详见公告</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 07:02</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">上海市本级</span>
+                </div>
+            </div>
+            
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(2):</span>
+                <span class="kw-tag">数据中心</span> <span class="kw-tag">大数据</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=PGWXu+tjj83q4F7lpO+jWw==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#20</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">公开招标公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=AwB3Ic0CrTa5Nq4YZVUj2w==" target="_blank">杨浦区教育安全设备国产化升级项目的公开招标公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市杨浦区教育事务中心(上海市杨浦区教育督导评估事务中心)</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">364.50万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 14:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">杨浦区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 公开招标</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">国产化</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=AwB3Ic0CrTa5Nq4YZVUj2w==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#21</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">公开招标公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=9eOV8XTmqVd/BeOctZNzeQ==" target="_blank">2027年青浦区电子政务核心机房服务项目的公开招标公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市青浦区政务服务中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">297.36万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 09:16</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">青浦区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 公开招标</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">机房</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=9eOV8XTmqVd/BeOctZNzeQ==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#22</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">公开招标公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=99Yr+S0nf/PmRQEcBMSQyw==" target="_blank">重固镇市容环境卫生应急整治服务项目的公开招标公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市青浦区重固镇人民政府</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">147.90万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 09:09</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">青浦区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 公开招标</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">应急</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=99Yr+S0nf/PmRQEcBMSQyw==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#23</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">公开招标公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=dGZRIm1f94gRdh2z9nw46Q==" target="_blank">小陆家嘴背街小巷综合养护项目的公开招标公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市浦东新区陆家嘴街道城市运行管理中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">387.67万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 08:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">浦东新区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 公开招标</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">城市运行</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=dGZRIm1f94gRdh2z9nw46Q==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#24</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">公开招标公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=WY0P/XOIn27OLYsHNE4dIQ==" target="_blank">上海市徐汇区政府采购中心——2026年区市场监管局国产化AI执法数据采集工作站政府采购项目的公开招标公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">区城市网格化综合管理中心（区行政服务中心）</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">100.00万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 01:30</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">徐汇区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 公开招标</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">国产化</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=WY0P/XOIn27OLYsHNE4dIQ==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#25</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">公开招标公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=dF04AfNxwyclRViAguDSkA==" target="_blank">2027年松江城区防汛排水与应急处置服务的公开招标公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市松江区供排水管理所</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">1424.00万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 15:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">松江区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 公开招标</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">应急</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=dF04AfNxwyclRViAguDSkA==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#26</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">公开招标公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=ob89v9GUSNwJQwkKvQhTyg==" target="_blank">田家炳小学（西部）信息化建设项目的公开招标公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">静安区教育局（本部）</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">139.14万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 12:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">静安区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 公开招标</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">信息化</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=ob89v9GUSNwJQwkKvQhTyg==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#27</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">公开招标公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=mMJlEFCIikyRktr2uVnqFA==" target="_blank">上海市卢湾高级中学——2027年学校保安、学校微型消防站服务的公开招标公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市卢湾高级中学</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">159.64万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 09:30</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">黄浦区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 公开招标</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">消防</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=mMJlEFCIikyRktr2uVnqFA==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#28</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=VVpWN31dU/+c5BNdHA36Yg==" target="_blank">三门路（政青路-淞沪路）架空线入地及合杆整治工程公安科委无主光缆入地项目的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市杨浦区市政和交通管理事务中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">168.54万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 10:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">杨浦区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">光缆</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=VVpWN31dU/+c5BNdHA36Yg==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#29</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=Zlq2eSAVMJtXqDnuTa33hw==" target="_blank">上海市网格化管理信息系统暨住建领域&quot;一网统管”项目(2027年运维项目)的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市城乡建设和交通发展研究院</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">198.44万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-18 09:30</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">上海市本级</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">一网统管</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=Zlq2eSAVMJtXqDnuTa33hw==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#30</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=bWHBSP6GOQGaoUcmPbg8ZQ==" target="_blank">普陀区燃气安全管理第三方服务的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市普陀区市政水务管理中心（上海市普陀区河道管理所、上海市普陀区防汛指挥中心）</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">210.80万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 16:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">普陀区</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">指挥</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=bWHBSP6GOQGaoUcmPbg8ZQ==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#31</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=XmvGbJTwf739SgACGzInrg==" target="_blank">全市水质采样及现场监测的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海市供水调度监测中心</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">231.46万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 09:00</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">上海市本级</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">调度</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=XmvGbJTwf739SgACGzInrg==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+        <div class="bid-card">
+            <div class="bid-header">
+                <span class="bid-num">#32</span>
+                <span class="bid-source" style="background:#1565c0">上海政府采购网</span>
+                <span class="bid-type">竞争性磋商公告</span>
+                
+                <span class="match-badge" style="background:#f39c12">中</span>
+            </div>
+            <h3 class="bid-title">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=JAS7fz3RHtaEtIaIBPMlsw==" target="_blank">学历教学业务运行监控及保障服务的竞争性磋商公告</a>
+            </h3>
+            <div class="bid-meta">
+                <div class="meta-row">
+                    <span class="meta-label">采购人</span>
+                    <span class="meta-value">上海开放大学</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">预算金额</span>
+                    <span class="meta-value budget">113.00万元</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">发布日期</span>
+                    <span class="meta-value">2026-12-17 05:29</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">地区</span>
+                    <span class="meta-value">上海市本级</span>
+                </div>
+            </div>
+            <div class="bid-detail">采购方式: 竞争性磋商</div>
+            
+            <div class="bid-keywords">
+                <span class="kw-label">命中关键词(1):</span>
+                <span class="kw-tag">监控</span>
+            </div>
+            <div class="bid-actions">
+                <a href="https://www.zfcg.sh.gov.cn/site/detail?parentId=137027&amp;articleId=JAS7fz3RHtaEtIaIBPMlsw==" target="_blank" class="btn-view">查看公告原文</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>本报告由东方有线投标监控程序 v2.0 自动生成 | 临港新片区分公司专用</p>
+        <p>数据来源: 中国政府采购网(ccgp.gov.cn) + 上海市政府采购网(zfcg.sh.gov.cn) | 仅供参考，具体投标信息以官方公告为准</p>
+    </div>
+</body>
+</html>
